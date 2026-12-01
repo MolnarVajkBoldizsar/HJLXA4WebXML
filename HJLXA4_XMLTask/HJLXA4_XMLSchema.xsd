@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:annotation>
+    <xs:documentation xml:lang="hu">
+      A Motorsport XML dokumentum sémája. A saját egyszerű és összetett típusok
+      ellenőrzik az adatok formátumát, a kötelező mezőket és a hivatkozásokat.
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- Nem engedélyez üres vagy csak szóközöket tartalmazó szöveges mezőt. -->
+  <xs:simpleType name="SzovegTipus">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- A futam körszáma és a befutási pozíció csak pozitív egész lehet. -->
+  <xs:simpleType name="PozitivEgeszTipus">
+    <xs:restriction base="xs:positiveInteger"/>
+  </xs:simpleType>
+
+  <!-- Egy futamon legfeljebb 26 pont szerezhető, a pontszám nem lehet negatív. -->
+  <xs:simpleType name="PontszamTipus">
+    <xs:restriction base="xs:nonNegativeInteger">
+      <xs:maxInclusive value="26"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- A távolságot km mértékegységgel, például „4.381 km” formában tároljuk. -->
+  <xs:simpleType name="TavolsagTipus">
+    <xs:restriction base="xs:token">
+      <xs:pattern value="[0-9]+(\.[0-9]+)? km"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- A biztonsági szint csak az alábbi három érték egyike lehet. -->
+  <xs:simpleType name="BiztonsagiSzintTipus">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="Alacsony"/>
+      <xs:enumeration value="Közepes"/>
+      <xs:enumeration value="Magas"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="HelyszinTipus">
+    <xs:sequence>
+      <xs:element name="Orszag" type="SzovegTipus"/>
+      <xs:element name="Varos" type="SzovegTipus"/>
+      <xs:element name="Utca" type="SzovegTipus"/>
+      <xs:element name="Iranyitoszam" type="SzovegTipus"/>
+      <xs:element name="BiztonsagiSzint" type="BiztonsagiSzintTipus"/>
+    </xs:sequence>
+    <xs:attribute name="HID" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- A feladat szerinti ismétlődő adatokból legalább két példány kötelező. -->
+  <xs:complexType name="HelyszinekTipus">
+    <xs:sequence>
+      <xs:element name="Helyszin" type="HelyszinTipus" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- A HelyszinRef IDREF a Helyszin rekord HID azonosítójára mutat. -->
+  <xs:complexType name="FutamTipus">
+    <xs:sequence>
+      <xs:element name="Datum" type="xs:date"/>
+      <xs:element name="Korszam" type="PozitivEgeszTipus"/>
+      <xs:element name="Palyahossz" type="TavolsagTipus"/>
+      <xs:element name="VersenyHossz" type="TavolsagTipus"/>
+      <xs:element name="Nezoszam" type="xs:nonNegativeInteger"/>
+    </xs:sequence>
+    <xs:attribute name="FID" type="xs:ID" use="required"/>
+    <xs:attribute name="HelyszinRef" type="xs:IDREF" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="FutamokTipus">
+    <xs:sequence>
+      <xs:element name="Futam" type="FutamTipus" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- A részvétel a Futam és a Pilota közötti kapcsolatot, valamint az eredményt tárolja. -->
+  <xs:complexType name="ResztVetelTipus">
+    <xs:sequence>
+      <xs:element name="Pozicio" type="PozitivEgeszTipus"/>
+      <xs:element name="Pontszam" type="PontszamTipus"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="FutamRef" type="xs:IDREF" use="required"/>
+    <xs:attribute name="PilotaRef" type="xs:IDREF" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ResztvetelekTipus">
+    <xs:sequence>
+      <xs:element name="ResztVetel" type="ResztVetelTipus" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- A CsapatRef a pilótához tartozó csapat CSID azonosítójára hivatkozik. -->
+  <xs:complexType name="PilotaTipus">
+    <xs:sequence>
+      <xs:element name="Nev" type="SzovegTipus"/>
+      <xs:element name="SzuletesiIdo" type="xs:date"/>
+      <xs:element name="Nemzetiseg" type="SzovegTipus"/>
+      <xs:element name="Rajtszam" type="xs:nonNegativeInteger"/>
+    </xs:sequence>
+    <xs:attribute name="PID" type="xs:ID" use="required"/>
+    <xs:attribute name="CsapatRef" type="xs:IDREF" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="PilotakTipus">
+    <xs:sequence>
+      <xs:element name="Pilota" type="PilotaTipus" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Egy csapathoz legalább két szponzor tartozik. -->
+  <xs:complexType name="CsapatTipus">
+    <xs:sequence>
+      <xs:element name="CsapatNev" type="SzovegTipus"/>
+      <xs:element name="Motor" type="SzovegTipus"/>
+      <xs:element name="AlapitasEve" type="xs:gYear"/>
+      <xs:element name="Szponzor" type="SzovegTipus" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="CSID" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="CsapatokTipus">
+    <xs:sequence>
+      <xs:element name="Csapat" type="CsapatTipus" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- A csapatfőnök csapathoz rendelését a CsapatRef IDREF biztosítja. -->
+  <xs:complexType name="CsapatfonokTipus">
+    <xs:sequence>
+      <xs:element name="FonokNev" type="SzovegTipus"/>
+      <xs:element name="FonokNemzetiseg" type="SzovegTipus"/>
+    </xs:sequence>
+    <xs:attribute name="CSFID" type="xs:ID" use="required"/>
+    <xs:attribute name="CsapatRef" type="xs:IDREF" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="CsapatfonokokTipus">
+    <xs:sequence>
+      <xs:element name="Csapatfonok" type="CsapatfonokTipus" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- A gyökérelemben a szekciók sorrendje megegyezik az XML dokumentuméval. -->
+  <xs:complexType name="MotorsportTipus">
+    <xs:sequence>
+      <xs:element name="Helyszinek" type="HelyszinekTipus"/>
+      <xs:element name="Futamok" type="FutamokTipus"/>
+      <xs:element name="Resztvetelek" type="ResztvetelekTipus"/>
+      <xs:element name="Pilotak" type="PilotakTipus"/>
+      <xs:element name="Csapatok" type="CsapatokTipus"/>
+      <xs:element name="Csapatfonokok" type="CsapatfonokokTipus"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Motorsport" type="MotorsportTipus"/>
+</xs:schema>

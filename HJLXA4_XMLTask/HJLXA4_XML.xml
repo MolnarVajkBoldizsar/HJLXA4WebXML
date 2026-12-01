@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Motorsport [
+  <!ELEMENT Motorsport (Helyszinek, Futamok, Resztvetelek, Pilotak, Csapatok, Csapatfonokok)>
+
+  <!ELEMENT Helyszinek (Helyszin+)>
+  <!ELEMENT Helyszin (Orszag, Varos, Utca, Iranyitoszam, BiztonsagiSzint)>
+  <!ATTLIST Helyszin HID ID #REQUIRED>
+  <!ELEMENT Orszag (#PCDATA)>
+  <!ELEMENT Varos (#PCDATA)>
+  <!ELEMENT Utca (#PCDATA)>
+  <!ELEMENT Iranyitoszam (#PCDATA)>
+  <!ELEMENT BiztonsagiSzint (#PCDATA)>
+
+  <!ELEMENT Futamok (Futam+)>
+  <!ELEMENT Futam (Datum, Korszam, Palyahossz, VersenyHossz, Nezoszam)>
+  <!ATTLIST Futam FID ID #REQUIRED HelyszinRef IDREF #REQUIRED>
+  <!ELEMENT Datum (#PCDATA)>
+  <!ELEMENT Korszam (#PCDATA)>
+  <!ELEMENT Palyahossz (#PCDATA)>
+  <!ELEMENT VersenyHossz (#PCDATA)>
+  <!ELEMENT Nezoszam (#PCDATA)>
+
+  <!ELEMENT Resztvetelek (ResztVetel+)>
+  <!ELEMENT ResztVetel (Pozicio, Pontszam)>
+  <!ATTLIST ResztVetel id ID #REQUIRED FutamRef IDREF #REQUIRED PilotaRef IDREF #REQUIRED>
+  <!ELEMENT Pozicio (#PCDATA)>
+  <!ELEMENT Pontszam (#PCDATA)>
+
+  <!ELEMENT Pilotak (Pilota+)>
+  <!ELEMENT Pilota (Nev, SzuletesiIdo, Nemzetiseg, Rajtszam)>
+  <!ATTLIST Pilota PID ID #REQUIRED CsapatRef IDREF #REQUIRED>
+  <!ELEMENT Nev (#PCDATA)>
+  <!ELEMENT SzuletesiIdo (#PCDATA)>
+  <!ELEMENT Nemzetiseg (#PCDATA)>
+  <!ELEMENT Rajtszam (#PCDATA)>
+
+  <!ELEMENT Csapatok (Csapat+)>
+  <!ELEMENT Csapat (CsapatNev, Motor, AlapitasEve, Szponzor+)>
+  <!ATTLIST Csapat CSID ID #REQUIRED>
+  <!ELEMENT CsapatNev (#PCDATA)>
+  <!ELEMENT Motor (#PCDATA)>
+  <!ELEMENT AlapitasEve (#PCDATA)>
+  <!ELEMENT Szponzor (#PCDATA)>
+
+  <!ELEMENT Csapatfonokok (Csapatfonok+)>
+  <!ELEMENT Csapatfonok (FonokNev, FonokNemzetiseg)>
+  <!ATTLIST Csapatfonok CSFID ID #REQUIRED CsapatRef IDREF #REQUIRED>
+  <!ELEMENT FonokNev (#PCDATA)>
+  <!ELEMENT FonokNemzetiseg (#PCDATA)>
+]>
+<Motorsport>
+  <Helyszinek>
+    <!-- Helyszin rekord 1 -->
+    <Helyszin HID="helyszin1">
+      <Orszag>Magyarország</Orszag>
+      <Varos>Mogyoród</Varos>
+      <Utca>Hungaroring út 1.</Utca>
+      <Iranyitoszam>2146</Iranyitoszam>
+      <BiztonsagiSzint>Magas</BiztonsagiSzint>
+    </Helyszin>
+    <!-- Helyszin rekord 2 -->
+    <Helyszin HID="helyszin2">
+      <Orszag>Olaszország</Orszag>
+      <Varos>Monza</Varos>
+      <Utca>Viale di Vedano 5</Utca>
+      <Iranyitoszam>20900</Iranyitoszam>
+      <BiztonsagiSzint>Magas</BiztonsagiSzint>
+    </Helyszin>
+  </Helyszinek>
+  <Futamok>
+    <!-- Futam rekord 1 -->
+    <Futam FID="futam1" HelyszinRef="helyszin1">
+      <Datum>2024-07-21</Datum>
+      <Korszam>70</Korszam>
+      <Palyahossz>4.381 km</Palyahossz>
+      <VersenyHossz>306.63 km</VersenyHossz>
+      <Nezoszam>310000</Nezoszam>
+    </Futam>
+    <!-- Futam rekord 2 -->
+    <Futam FID="futam2" HelyszinRef="helyszin2">
+      <Datum>2024-09-01</Datum>
+      <Korszam>53</Korszam>
+      <Palyahossz>5.793 km</Palyahossz>
+      <VersenyHossz>306.72 km</VersenyHossz>
+      <Nezoszam>335000</Nezoszam>
+    </Futam>
+  </Futamok>
+  <Resztvetelek>
+    <!-- A 2024-es Magyar Nagydíj: Oscar Piastri az első helyen -->
+    <ResztVetel id="reszvetel1" FutamRef="futam1" PilotaRef="piastri">
+      <Pozicio>1</Pozicio>
+      <Pontszam>25</Pontszam>
+    </ResztVetel>
+    <!-- A 2024-es Magyar Nagydíj: Lando Norris a második helyen -->
+    <ResztVetel id="reszvetel2" FutamRef="futam1" PilotaRef="norris">
+      <Pozicio>2</Pozicio>
+      <Pontszam>18</Pontszam>
+    </ResztVetel>
+    <!-- A 2024-es Olasz Nagydíj: Charles Leclerc az első helyen -->
+    <ResztVetel id="reszvetel3" FutamRef="futam2" PilotaRef="leclerc">
+      <Pozicio>1</Pozicio>
+      <Pontszam>25</Pontszam>
+    </ResztVetel>
+    <!-- A 2024-es Olasz Nagydíj: Oscar Piastri a második helyen -->
+    <ResztVetel id="reszvetel4" FutamRef="futam2" PilotaRef="piastri">
+      <Pozicio>2</Pozicio>
+      <Pontszam>18</Pontszam>
+    </ResztVetel>
+  </Resztvetelek>
+  <Pilotak>
+    <!-- McLaren-pilóta: Oscar Piastri -->
+    <Pilota PID="piastri" CsapatRef="mclaren">
+      <Nev>Oscar Piastri</Nev>
+      <SzuletesiIdo>2001-04-06</SzuletesiIdo>
+      <Nemzetiseg>ausztrál</Nemzetiseg>
+      <Rajtszam>81</Rajtszam>
+    </Pilota>
+    <!-- McLaren-pilóta: Lando Norris -->
+    <Pilota PID="norris" CsapatRef="mclaren">
+      <Nev>Lando Norris</Nev>
+      <SzuletesiIdo>1999-11-13</SzuletesiIdo>
+      <Nemzetiseg>brit</Nemzetiseg>
+      <Rajtszam>4</Rajtszam>
+    </Pilota>
+    <!-- Ferrari-pilóta: Charles Leclerc -->
+    <Pilota PID="leclerc" CsapatRef="ferrari">
+      <Nev>Charles Leclerc</Nev>
+      <SzuletesiIdo>1997-10-16</SzuletesiIdo>
+      <Nemzetiseg>monacói</Nemzetiseg>
+      <Rajtszam>16</Rajtszam>
+    </Pilota>
+  </Pilotak>
+  <Csapatok>
+    <!-- McLaren F1 Team, 2024-es adatok -->
+    <Csapat CSID="mclaren">
+      <CsapatNev>McLaren</CsapatNev>
+      <Motor>Mercedes</Motor>
+      <AlapitasEve>1963</AlapitasEve>
+      <!-- McLaren-partner -->
+      <Szponzor>Google Chrome</Szponzor>
+      <!-- McLaren-partner -->
+      <Szponzor>OKX</Szponzor>
+    </Csapat>
+    <!-- Scuderia Ferrari, 2024-es adatok -->
+    <Csapat CSID="ferrari">
+      <CsapatNev>Ferrari</CsapatNev>
+      <Motor>Ferrari</Motor>
+      <AlapitasEve>1929</AlapitasEve>
+      <!-- Ferrari-partner -->
+      <Szponzor>HP</Szponzor>
+      <!-- Ferrari-partner -->
+      <Szponzor>Shell</Szponzor>
+    </Csapat>
+  </Csapatok>
+  <Csapatfonokok>
+    <!-- McLaren csapatfőnöke 2024-ben -->
+    <Csapatfonok CSFID="fonok1" CsapatRef="mclaren">
+      <FonokNev>Andrea Stella</FonokNev>
+      <FonokNemzetiseg>olasz</FonokNemzetiseg>
+    </Csapatfonok>
+    <!-- Ferrari csapatfőnöke 2024-ben -->
+    <Csapatfonok CSFID="fonok2" CsapatRef="ferrari">
+      <FonokNev>Frédéric Vasseur</FonokNev>
+      <FonokNemzetiseg>francia</FonokNemzetiseg>
+    </Csapatfonok>
+  </Csapatfonokok>
+</Motorsport>
